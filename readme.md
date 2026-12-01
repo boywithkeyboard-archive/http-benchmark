@@ -10,14 +10,14 @@ bombardier -n 100000 -c 50 -p r http://127.0.0.1:3000
 
 | RELATIVE | FRAMEWORK | AVG | STDDEV | MAX |
 | :--- | :--- | :--- | :--- | :--- |
-| **100%** | [uWS](#uws) | `70855` | `4300` | `83348` |
-| **82%** | [Hyper Express](#hyper-express) | `58229` | `3500` | `64052` |
-| **35%** | [Node (Default)](#node-default) | `24902` | `8738` | `72653` |
-| **33%** | [Fastify](#fastify) | `23164` | `7726` | `34443` |
-| **27%** | [Koa](#koa) | `19100` | `9910` | `79394` |
-| **27%** | [Hono](#hono) | `19008` | `5642` | `28429` |
-| **11%** | [Carbon](#carbon) | `7963` | `1583` | `10680` |
-| **8%** | [Express](#express) | `5989` | `983` | `8327` |
+| **100%** | [uWS](#uws) | `97938` | `8305` | `107744` |
+| **90%** | [Hyper Express](#hyper-express) | `87876` | `3908` | `91224` |
+| **47%** | [Node (Default)](#node-default) | `45770` | `15275` | `107432` |
+| **46%** | [Fastify](#fastify) | `45053` | `16681` | `66200` |
+| **41%** | [Hono](#hono) | `40293` | `15034` | `59212` |
+| **35%** | [Koa](#koa) | `34586` | `14520` | `98372` |
+| **12%** | [Carbon](#carbon) | `11411` | `2363` | `17045` |
+| **10%** | [Express](#express) | `9418` | `1938` | `13720` |
 
 
 ### In Detail
@@ -42,14 +42,14 @@ bombardier -n 100000 -c 50 -p r http://127.0.0.1:3000
 
   ```
   Statistics        Avg      Stdev        Max
-    Reqs/sec      8557.33    5792.04   70921.43
-    Latency        5.83ms     4.52ms   384.37ms
+    Reqs/sec     12877.42    9813.35  102699.72
+    Latency        3.87ms     3.49ms   298.08ms
     HTTP codes:
-      1xx - 0, 2xx - 91148, 3xx - 0, 4xx - 0, 5xx - 0
-      others - 8852
+      1xx - 0, 2xx - 89430, 3xx - 0, 4xx - 0, 5xx - 0
+      others - 10570
     Errors:
-      dial tcp 127.0.0.1:3000: connect: connection refused - 8852
-    Throughput:     1.77MB/s
+      dial tcp 127.0.0.1:3000: connect: connection refused - 10570
+    Throughput:     2.62MB/s
   ```
 
 - #### Express
@@ -68,12 +68,14 @@ bombardier -n 100000 -c 50 -p r http://127.0.0.1:3000
 
   ```
   Statistics        Avg      Stdev        Max
-    Reqs/sec      6095.91    1052.71    8217.77
-    Latency        8.20ms     3.98ms   376.98ms
+    Reqs/sec     10183.68    8501.89   91728.16
+    Latency        4.90ms     2.91ms   262.80ms
     HTTP codes:
-      1xx - 0, 2xx - 100000, 3xx - 0, 4xx - 0, 5xx - 0
-      others - 0
-    Throughput:     1.74MB/s
+      1xx - 0, 2xx - 89467, 3xx - 0, 4xx - 0, 5xx - 0
+      others - 10533
+    Errors:
+      dial tcp 127.0.0.1:3000: connect: connection refused - 10533
+    Throughput:     2.61MB/s
   ```
 
 - #### Fastify
@@ -96,12 +98,12 @@ bombardier -n 100000 -c 50 -p r http://127.0.0.1:3000
 
   ```
   Statistics        Avg      Stdev        Max
-    Reqs/sec     24390.77    7986.77   34707.53
-    Latency        2.05ms     2.06ms   184.95ms
+    Reqs/sec     47226.15   16095.27   65531.49
+    Latency        1.06ms     1.52ms   133.13ms
     HTTP codes:
       1xx - 0, 2xx - 100000, 3xx - 0, 4xx - 0, 5xx - 0
       others - 0
-    Throughput:     5.53MB/s
+    Throughput:    10.71MB/s
   ```
 
 - #### Hono
@@ -119,12 +121,12 @@ bombardier -n 100000 -c 50 -p r http://127.0.0.1:3000
 
   ```
   Statistics        Avg      Stdev        Max
-    Reqs/sec     19334.60    5542.27   30459.56
-    Latency        2.59ms     2.26ms   197.38ms
+    Reqs/sec     42732.01   15006.02   61390.82
+    Latency        1.17ms     1.64ms   142.15ms
     HTTP codes:
       1xx - 0, 2xx - 100000, 3xx - 0, 4xx - 0, 5xx - 0
       others - 0
-    Throughput:     4.36MB/s
+    Throughput:     9.65MB/s
   ```
 
 - #### Hyper Express
@@ -143,12 +145,12 @@ bombardier -n 100000 -c 50 -p r http://127.0.0.1:3000
 
   ```
   Statistics        Avg      Stdev        Max
-    Reqs/sec     58246.85    3419.82   65257.82
-    Latency        0.86ms    89.43us     3.17ms
+    Reqs/sec     88148.08    4128.60   91902.99
+    Latency      565.62us    52.34us     2.51ms
     HTTP codes:
       1xx - 0, 2xx - 100000, 3xx - 0, 4xx - 0, 5xx - 0
       others - 0
-    Throughput:     8.27MB/s
+    Throughput:    12.52MB/s
   ```
 
 - #### Koa
@@ -167,14 +169,14 @@ bombardier -n 100000 -c 50 -p r http://127.0.0.1:3000
 
   ```
   Statistics        Avg      Stdev        Max
-    Reqs/sec     17939.73    8198.39   65905.22
-    Latency        2.78ms     2.48ms   218.55ms
+    Reqs/sec     39201.84   17014.14  116126.29
+    Latency        1.27ms     1.82ms   154.52ms
     HTTP codes:
-      1xx - 0, 2xx - 92082, 3xx - 0, 4xx - 0, 5xx - 0
-      others - 7918
+      1xx - 0, 2xx - 89632, 3xx - 0, 4xx - 0, 5xx - 0
+      others - 10368
     Errors:
-      dial tcp 127.0.0.1:3000: connect: connection refused - 7918
-    Throughput:     3.74MB/s
+      dial tcp 127.0.0.1:3000: connect: connection refused - 10368
+    Throughput:     7.94MB/s
   ```
 
 - #### Node (Default)
@@ -197,14 +199,14 @@ bombardier -n 100000 -c 50 -p r http://127.0.0.1:3000
 
   ```
   Statistics        Avg      Stdev        Max
-    Reqs/sec     26677.18    8945.83   67277.62
-    Latency        1.87ms     2.16ms   182.81ms
+    Reqs/sec     49035.85   17731.45  105118.66
+    Latency        1.02ms     1.35ms   111.50ms
     HTTP codes:
-      1xx - 0, 2xx - 96482, 3xx - 0, 4xx - 0, 5xx - 0
-      others - 3518
+      1xx - 0, 2xx - 93924, 3xx - 0, 4xx - 0, 5xx - 0
+      others - 6076
     Errors:
-      dial tcp 127.0.0.1:3000: connect: connection refused - 3518
-    Throughput:     5.89MB/s
+      dial tcp 127.0.0.1:3000: connect: connection refused - 6076
+    Throughput:    10.52MB/s
   ```
 
 - #### uWS
@@ -223,14 +225,14 @@ bombardier -n 100000 -c 50 -p r http://127.0.0.1:3000
 
   ```
   Statistics        Avg      Stdev        Max
-    Reqs/sec     70265.40    3749.42   78681.72
-    Latency      709.34us   205.70us     9.89ms
+    Reqs/sec    101191.23    2980.57  111199.76
+    Latency      491.56us   142.23us     9.04ms
     HTTP codes:
-      1xx - 0, 2xx - 95569, 3xx - 0, 4xx - 0, 5xx - 0
-      others - 4431
+      1xx - 0, 2xx - 94933, 3xx - 0, 4xx - 0, 5xx - 0
+      others - 5067
     Errors:
-      dial tcp 127.0.0.1:3000: connect: connection refused - 4431
-    Throughput:    10.62MB/s
+      dial tcp 127.0.0.1:3000: connect: connection refused - 5067
+    Throughput:    15.21MB/s
   ```
 
 
